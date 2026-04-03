@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UN DETALLE ESPECIAL</title>
+    <style>
+        :root {
+            --bg-color: #0b090a; 
+            --envelope-color: #161a1d; 
+            --lid-color: #a4161a; 
+            --letter-color: #ffffff;
+            --accent-gold: #f5cb5c;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .wrapper {
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            z-index: 4;
+        }
+
+        .lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 120px solid var(--lid-color);
+            border-radius: 10px 10px 0 0;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 5;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 270px;
+            height: 180px;
+            background: var(--letter-color);
+            border-radius: 5px;
+            padding: 25px;
+            box-sizing: border-box;
+            transition: transform 0.8s 0.4s;
+            z-index: 2;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .letter h2 {
+            margin: 0;
+            color: #a4161a;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 32px;
+        }
+
+        .letter p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #161a1d;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .wrapper.open .lid { transform: rotateX(180deg); z-index: 1; }
+        .wrapper.open .letter { transform: translateY(-150px); height: 260px; }
+
+        .hint {
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: var(--accent-gold);
+            font-family: Arial, sans-serif;
+            letter-spacing: 2px;
+            font-size: 12px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff4d6d;
+            pointer-events: none;
+            animation: fall 4s linear forwards;
+            z-index: -1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) scale(0); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <iframe style="display:none" width="0" height="0" id="music" 
+    src="https://www.youtube.com/embed/CvBfHwUxHIk?autoplay=0&enablejsapi=1" 
+    frameborder="0"></iframe>
+
+    <div class="wrapper" onclick="openEnvelope(this)">
+        <div class="lid"></div>
+        <div class="envelope"></div>
+        <div class="letter">
+            
+            <h2>Para: MALU ✨</h2> 
+            
+            <p>
+                GRACIAS POR TU AMISTAD! <br>
+                ERES UNA MUY LINDA PERSONA! <br>
+                <b>I MISS YOU</b>
+            </p>
+
+        </div>
+        
+        <div class="hint">CLIC PARA ABRIR TU DETALLE</div>
+    </div>
+
+    <script>
+        function openEnvelope(el) {
+            if(el.classList.contains('open')) return;
+            el.classList.add('open');
+            document.querySelector('.hint').style.display = 'none';
+
+            const player = document.getElementById('music');
+            player.src = player.src.replace("autoplay=0", "autoplay=1");
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-50px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
